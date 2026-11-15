@@ -4,7 +4,7 @@ Runnable Node.js examples that put AI music models head to head by sending the s
 
 | Example | Models | Article |
 |---|---|---|
-| [`same-brief-four-flagships/`](./same-brief-four-flagships) | ACE Music `acemusic-v1` · TemPolor `v4.8`/`i4` · MiniMax `music-3.0` (native) · Google `lyria-3.5` · Mureka `V9.5` | [Five AI Music APIs on the Same Six Briefs](https://useapi.net/docs/articles/ai-music-flagships-compared?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) · [15-min video](VIDEO_URL_TBD) |
+| [`same-brief-four-flagships/`](./same-brief-four-flagships) | ACE Music `acemusic-v1` · TemPolor `v4.8`/`i4` · MiniMax `music-3.0` (native) · Google `lyria-3.5` · Mureka `V9.5` | [Five AI Music APIs on the Same Six Briefs](https://useapi.net/docs/articles/ai-music-flagships-compared?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) · [15-min video](https://youtu.be/MSUGckk4JqU) |
 | [`same-brief-five-models/`](./same-brief-five-models) | Mureka `O2`/`V9` · MiniMax `music-2.6` · ElevenLabs `music-v1` · Lyria 3 Pro | [AI Music APIs Compared](https://useapi.net/docs/articles/ai-music-api-comparison?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) · [15-min video](https://youtu.be/9-tVK4SYuR4) |
 
 The two examples are one generation apart on identical briefs — run both and you can hear what a version bump actually changed. ACE Music v1 joined the current lineup on November 14, 2026; the folder keeps its `four-flagships` name so existing links still work.

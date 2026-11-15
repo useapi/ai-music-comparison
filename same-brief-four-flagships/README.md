@@ -1,7 +1,7 @@
 # Same brief, five flagships
 
 Full walkthrough: [Five AI Music APIs on the Same Six Briefs: ACE Music v1, TemPolor v4.8, MiniMax Music-3.0, Lyria 3.5 and Mureka V9.5](https://useapi.net/docs/articles/ai-music-flagships-compared?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison)
-Skimmable 15-minute cut of all 30 tracks on [YouTube](VIDEO_URL_TBD)
+Skimmable 15-minute cut of all 30 tracks on [YouTube](https://youtu.be/MSUGckk4JqU)
 
 ACE Music v1 joined on November 14, 2026, on the same six briefs. It has no public API of its own (as of November 2026), so this script reaches it through the [ACE Music API](https://useapi.net/docs/api-acemusic-v1?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) on useapi.net, and the [ACE Music API tutorial](https://useapi.net/docs/articles/ace-music-api-tutorial?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) walks through a first song. The folder keeps its `four-flagships` name so existing links still work.
 
