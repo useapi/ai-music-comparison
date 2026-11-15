@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Same brief, four AI music flagships — TemPolor v4.8 / i4, MiniMax Music-3.0
-// (native), Google Lyria 3.5, and Mureka V9.5 — through one useapi.net API token.
+// Same brief, five AI music flagships — ACE Music v1, TemPolor v4.8 / i4,
+// MiniMax Music-3.0 (native), Google Lyria 3.5, and Mureka V9.5 — through one
+// useapi.net API token.
 //
 //   node compare.mjs <API_TOKEN> [round]
 //
@@ -8,8 +9,9 @@
 // ./output/<round>/. Optional env when you have more than one account configured:
 //   MUREKA_ACCOUNT=12345678901234  MINIMAX_ACCOUNT=123456789012345678
 //   FLOWMUSIC_EMAIL=me@example.com  TEMPOLOR_ACCOUNT=100000000
+//   ACEMUSIC_EMAIL=me@example.com
 //
-// 📖 Full walkthrough with all 24 generated tracks, prices and timings:
+// 📖 Full walkthrough with all 30 generated tracks, prices and timings:
 //    https://useapi.net/docs/articles/ai-music-flagships-compared
 
 import { readFileSync, writeFileSync, mkdirSync, createWriteStream } from 'node:fs';
@@ -85,6 +87,19 @@ function flowmusicBody() {
   return body;
 }
 
+function acemusicBody() {
+  // ACE Music takes EITHER a `prompt` (it writes the style, lyrics and title
+  // itself) OR your own `style` with `lyrics` or `instrumental: true`. Sending
+  // `prompt` together with any of those answers 400. Every request makes TWO songs.
+  const body = { model: 'acemusic-v1', async: true };
+  if (brief.type === 'prompt') body.prompt = brief.prompt;
+  else body.style = brief.type === 'lyrics' ? brief.style : brief.prompt;
+  if (brief.type === 'instrumental') body.instrumental = true;
+  if (brief.type === 'lyrics') body.lyrics = brief.lyrics;
+  if (process.env.ACEMUSIC_EMAIL) body.email = process.env.ACEMUSIC_EMAIL;
+  return body;
+}
+
 const POLL_MS = 15_000, TIMEOUT_MS = 20 * 60 * 1000;
 
 const TEMPOLOR_MODEL = brief.type === 'instrumental' ? 'i4' : 'v4.8';
@@ -128,6 +143,19 @@ const models = [
       if (r.status >= 300) throw new Error(JSON.stringify(r.json).slice(0, 200));
       return r.json.jobid;
     }, poll: pollFlowmusic },
+  { name: 'acemusic-v1', submit: async () => {
+      // 429 = the account already runs its maxJobs (ACE Music allows 4 at once),
+      // 503 = ACE Music busy. Nothing is charged on either, so wait and retry.
+      for (let tries = 0; ; tries++) {
+        const r = await api('POST', 'https://api.useapi.net/v1/acemusic/music', acemusicBody());
+        if ((r.status === 429 || r.status === 503) && tries < 20) {
+          console.log(`[acemusic-v1] ${r.status} busy, retrying in 30s`);
+          await sleep(30_000); continue;
+        }
+        if (r.status >= 300) throw new Error(JSON.stringify(r.json).slice(0, 200));
+        return r.json.jobid;
+      }
+    }, poll: pollAcemusic },
 ];
 
 // NOTE: keep job ids RAW in the path — do not URL-encode ':' or '@'
@@ -175,6 +203,18 @@ async function pollFlowmusic(jobid) {
   if (r.json.status !== 'completed') return null;
   // wav_url is the lossless master — prefer it over the m4a
   return (r.json.clips || []).map((c, i) => ({ url: c.wav_url || c.audio_url, ext: c.wav_url ? 'wav' : 'm4a', suffix: r.json.clips.length > 1 ? `-${i + 1}` : '', title: c.title }));
+}
+
+async function pollAcemusic(jobid) {
+  // Unlike the other services here, ACE Music's jobid IS URL-encoded in the path.
+  const r = await api('GET', `https://api.useapi.net/v1/acemusic/jobs/${encodeURIComponent(jobid)}`);
+  if (r.status >= 400) throw new Error(`poll HTTP ${r.status}`);
+  if (r.json.status === 'processing') return null;
+  if (r.json.status !== 'completed') throw new Error(JSON.stringify(r.json).slice(0, 200));
+  // A job is completed when at least one of its two songs succeeded; the article
+  // uses the first song of each pair. playUrl is a direct, fresh MP3 link.
+  return r.json.songs.filter(s => s.status === 'succeeded')
+    .map((s, i) => ({ url: s.playUrl || s.audioUrl, ext: 'mp3', suffix: `-${i + 1}`, title: s.title }));
 }
 
 const summary = {};

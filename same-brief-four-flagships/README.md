@@ -1,11 +1,13 @@
-# Same brief, four flagships
+# Same brief, five flagships
 
-Full walkthrough: [Four AI Music APIs on the Same Six Briefs: TemPolor v4.8, MiniMax Music-3.0, Lyria 3.5 and Mureka V9.5](https://useapi.net/docs/articles/ai-music-flagships-compared?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison)
-Skimmable 12-minute cut of every track on [YouTube](https://youtu.be/Yqllep1eMBw)
+Full walkthrough: [Five AI Music APIs on the Same Six Briefs: ACE Music v1, TemPolor v4.8, MiniMax Music-3.0, Lyria 3.5 and Mureka V9.5](https://useapi.net/docs/articles/ai-music-flagships-compared?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison)
+Skimmable 15-minute cut of all 30 tracks on [YouTube](VIDEO_URL_TBD)
+
+ACE Music v1 joined on November 14, 2026, on the same six briefs. It has no public API of its own (as of November 2026), so this script reaches it through the [ACE Music API](https://useapi.net/docs/api-acemusic-v1?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) on useapi.net, and the [ACE Music API tutorial](https://useapi.net/docs/articles/ace-music-api-tutorial?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) walks through a first song. The folder keeps its `four-flagships` name so existing links still work.
 
 The earlier three-model round on YouTube: [AI Music APIs One Generation Later: MiniMax Music-3.0 vs Lyria 3.5 vs Mureka V9.5](https://www.youtube.com/watch?v=9AM5p-A9oFM)
 
-`compare.mjs` sends one brief from `prompts.json` to the four current AI music flagships in parallel — TemPolor `v4.8` / `i4` (via the [TemPolor API](https://useapi.net/docs/api-tempolor-v1?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison)), MiniMax `music-3.0` (via the [native MiniMax music endpoint](https://useapi.net/docs/api-minimax-v1/post-minimax-music-create?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison)), Google `lyria-3.5` (via the [Flow Music API](https://useapi.net/docs/api-flowmusic-v1?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison)), and Mureka `V9.5` (via the [Mureka API](https://useapi.net/docs/api-mureka-v1?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison)) — polls every job until it is final, and downloads every result. Mureka returns two variants, Flow Music an A/B pair with a lossless WAV, MiniMax and TemPolor a single track each.
+`compare.mjs` sends one brief from `prompts.json` to the five current AI music flagships in parallel — ACE Music `acemusic-v1` (via the [ACE Music API](https://useapi.net/docs/api-acemusic-v1?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison)), TemPolor `v4.8` / `i4` (via the [TemPolor API](https://useapi.net/docs/api-tempolor-v1?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison)), MiniMax `music-3.0` (via the [native MiniMax music endpoint](https://useapi.net/docs/api-minimax-v1/post-minimax-music-create?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison)), Google `lyria-3.5` (via the [Flow Music API](https://useapi.net/docs/api-flowmusic-v1?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison)), and Mureka `V9.5` (via the [Mureka API](https://useapi.net/docs/api-mureka-v1?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison)) — polls every job until it is final, and downloads every result. ACE Music and Mureka return two songs each, Flow Music an A/B pair with a lossless WAV, MiniMax and TemPolor a single track each. The article plays the first of ACE Music's two songs.
 
 ```bash
 node ./compare.mjs <API_TOKEN> deep-house
@@ -15,15 +17,21 @@ The briefs are the same six the article uses, so your output is directly compara
 
 Brief types map to the right endpoint per service automatically:
 
-| `type` | TemPolor | Mureka | MiniMax (native) | Flow Music (Lyria) |
-|---|---|---|---|---|
-| `instrumental` | [music/instrumental](https://useapi.net/docs/api-tempolor-v1/post-tempolor-music-instrumental?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) (`i4`) | [music/create-instrumental](https://useapi.net/docs/api-mureka-v1/post-mureka-music-create-instrumental?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) | `instrumental: true` | `instrumental: true` |
-| `prompt` | [music/song](https://useapi.net/docs/api-tempolor-v1/post-tempolor-music-song?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) (`v4.8`) | [music/create](https://useapi.net/docs/api-mureka-v1/post-mureka-music-create?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) | `prompt` | `prompt` |
-| `lyrics` | [music/song](https://useapi.net/docs/api-tempolor-v1/post-tempolor-music-song?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) + `lyrics` | [music/create-advanced](https://useapi.net/docs/api-mureka-v1/post-mureka-music-create-advanced?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) (`lyrics` + `desc` + `vocal_gender`) | `prompt` + `lyrics` | `prompt` + `lyrics` |
+| `type` | TemPolor | Mureka | MiniMax (native) | Flow Music (Lyria) | ACE Music |
+|---|---|---|---|---|---|
+| `instrumental` | [music/instrumental](https://useapi.net/docs/api-tempolor-v1/post-tempolor-music-instrumental?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) (`i4`) | [music/create-instrumental](https://useapi.net/docs/api-mureka-v1/post-mureka-music-create-instrumental?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) | `instrumental: true` | `instrumental: true` | `style` + `instrumental: true` |
+| `prompt` | [music/song](https://useapi.net/docs/api-tempolor-v1/post-tempolor-music-song?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) (`v4.8`) | [music/create](https://useapi.net/docs/api-mureka-v1/post-mureka-music-create?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) | `prompt` | `prompt` | `prompt` (ACE writes style, lyrics and title) |
+| `lyrics` | [music/song](https://useapi.net/docs/api-tempolor-v1/post-tempolor-music-song?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) + `lyrics` | [music/create-advanced](https://useapi.net/docs/api-mureka-v1/post-mureka-music-create-advanced?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) (`lyrics` + `desc` + `vocal_gender`) | `prompt` + `lyrics` | `prompt` + `lyrics` | `style` + `lyrics` |
 
-With a single account per service nothing else is needed. If you have several, pin them with `TEMPOLOR_ACCOUNT`, `MUREKA_ACCOUNT`, `MINIMAX_ACCOUNT` and `FLOWMUSIC_EMAIL` environment variables.
+All ACE Music requests go to [POST music](https://useapi.net/docs/api-acemusic-v1/post-acemusic-music?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) with `model: 'acemusic-v1'`.
 
-## Five things that will bite you
+With a single account per service nothing else is needed. If you have several, pin them with `TEMPOLOR_ACCOUNT`, `MUREKA_ACCOUNT`, `MINIMAX_ACCOUNT`, `FLOWMUSIC_EMAIL` and `ACEMUSIC_EMAIL` environment variables.
+
+## Six things that will bite you
+
+### ACE Music takes a prompt or your own style, never both
+
+Send `prompt` and ACE Music writes the style, lyrics and title itself. Send `style` with `lyrics` or `instrumental: true` and it sings your words in your style. A request with `prompt` and any of `style`, `lyrics` or `instrumental` answers `400`, so an instrumental brief goes in as `style`, and `acemusicBody` picks the field by brief type. Its `jobid` contains `:` and `@` and is URL-encoded in the [GET jobs](https://useapi.net/docs/api-acemusic-v1/get-acemusic-jobs-jobid?utm_source=github.com&utm_medium=referral&utm_campaign=ai-music-comparison) path.
 
 ### TemPolor reports a song COMPLETED before you can download it
 
@@ -47,4 +55,4 @@ On both MiniMax and Flow Music, leaving `lyrics` empty is not enough — the mod
 
 ## Two more things worth knowing
 
-None of the four exposes a duration parameter, and asking in the prompt is unreliable — the amount of `lyrics` you supply is the only real lever on song length. And if you supply your own lyrics with role labels, check what each model does with them: TemPolor's own lyric generator writes inline `[Male]` / `[Female]` tags that its singer then performs as words, while MiniMax's `(Male)` / `(Female)` are dropped. Labels inside `lyrics` are not a portable API feature.
+None of the original four exposes a duration parameter, and asking in the prompt is unreliable — the amount of `lyrics` you supply is the only real lever on song length there. ACE Music has one, `duration` (30 to 600 seconds on `acemusic-v1`), which the script leaves out so every model reads the same words; on the two prompt briefs it still came closest to the requested 60 seconds (41 s and 82 s, where the other four ran 111 to 212 s). And if you supply your own lyrics with role labels, check what each model does with them: TemPolor's own lyric generator writes inline `[Male]` / `[Female]` tags that its singer then performs as words, while MiniMax's `(Male)` / `(Female)` are dropped. ACE Music wrote its pop duet with `(Male)`, `(Female)` and `(Both)` in round brackets, as MiniMax did. Labels inside `lyrics` are not a portable API feature.
