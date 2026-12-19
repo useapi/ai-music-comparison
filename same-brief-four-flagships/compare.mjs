@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Same brief, five AI music flagships — ACE Music v1, TemPolor v4.8 / i4,
+// Same brief, five AI music flagships — ACE Music v1, TemPolor v4.9 / i4,
 // MiniMax Music-3.0 (native), Google Lyria 3.5, and Mureka V9.5 — through one
 // useapi.net API token.
 //
@@ -73,7 +73,7 @@ function tempolorRequest() {
   // what produced a track, since older names are silently routed to these.
   if (brief.type === 'instrumental')
     return ['music/instrumental', { model_instrumental: 'i4', prompt: brief.prompt }];
-  const body = { model_song: 'v4.8', prompt: brief.type === 'lyrics' ? brief.style : brief.prompt };
+  const body = { model_song: 'v4.9', prompt: brief.type === 'lyrics' ? brief.style : brief.prompt };
   if (brief.type === 'lyrics') body.lyrics = brief.lyrics;
   return ['music/song', body];
 }
@@ -102,7 +102,7 @@ function acemusicBody() {
 
 const POLL_MS = 15_000, TIMEOUT_MS = 20 * 60 * 1000;
 
-const TEMPOLOR_MODEL = brief.type === 'instrumental' ? 'i4' : 'v4.8';
+const TEMPOLOR_MODEL = brief.type === 'instrumental' ? 'i4' : 'v4.9';
 
 const models = [
   { name: `tempolor-${TEMPOLOR_MODEL}`, submit: async () => {
