@@ -39,7 +39,7 @@ Send `prompt` and ACE Music writes the style, lyrics and title itself. Send `sty
 
 ### TemPolor picks the model by endpoint, not by a flag
 
-Vocals are `v4.9` on `music/song`, instrumentals are `i4` on `music/instrumental`. Older model names are still accepted and routed to these two, so you cannot get stuck on an old model — but you also will not be told which one ran unless you pass `model_song` / `model_instrumental` yourself.
+Vocals are `v4.9` on `music/song`, instrumentals are `i4` on `music/instrumental`. The TemPolor songs in the article were made with `v4.8`, which TemPolor replaced with `v4.9` on December 17, 2026. Older model names are still accepted and routed to these two, so you cannot get stuck on an old model — but you also will not be told which one ran unless you pass `model_song` / `model_instrumental` yourself.
 
 ### `lyria-3-pro` is still the Flow Music default
 
