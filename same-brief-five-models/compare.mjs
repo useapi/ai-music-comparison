@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Same brief, five AI music models — Mureka O2, Mureka V9, MiniMax music-2.6,
-// ElevenLabs music-v1, and Lyria 3 Pro — through the useapi.net API.
+// ElevenLabs music-v2, and Lyria 3 Pro — through the useapi.net API.
 //
 //   node compare.mjs <API_TOKEN> [round]
 //
@@ -90,8 +90,8 @@ const models = [
       if (r.status >= 300) throw new Error(JSON.stringify(r.json).slice(0, 200));
       return r.json.audio_id;
     }, poll: pollPixverse },
-  { name: 'elevenlabs-music-v1', submit: async () => {
-      const r = await api('POST', 'https://api.useapi.net/v2/pixverse/music/create', pixverseBody('music-v1'));
+  { name: 'elevenlabs-music-v2', submit: async () => {
+      const r = await api('POST', 'https://api.useapi.net/v2/pixverse/music/create', pixverseBody('music-v2'));
       if (r.status >= 300) throw new Error(JSON.stringify(r.json).slice(0, 200));
       return r.json.audio_id;
     }, poll: pollPixverse },
